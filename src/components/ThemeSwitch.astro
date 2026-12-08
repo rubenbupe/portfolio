@@ -1,6 +1,8 @@
 ---
-import Button from './Button.astro';
+import { buttonVariants } from './Button.astro';
 import { Icon } from 'astro-icon/components';
+import GlassAction from './GlassAction';
+import { cn } from '../lib/utils';
 ---
 
 <script>
@@ -148,14 +150,17 @@ import { Icon } from 'astro-icon/components';
 </script>
 
 <div class="fixed bottom-4 right-4 z-60 md:bottom-6 md:right-6">
-	<Button
-		class="p-2.5 shadow-lg aspect-square h-auto rounded-full !corner-round"
-		size="sm"
-		variant="outline"
+	<!-- Clear liquid glass: it bends the page scrolling behind it -->
+	<GlassAction
+		client:idle
+		className={cn(
+			buttonVariants({ variant: 'outline', size: 'sm' }),
+			'p-2.5 shadow-lg aspect-square h-auto rounded-full !corner-round'
+		)}
 		data-theme-toggle
 		aria-label="Cambiar tema"
 	>
 		<Icon data-theme-icon="sun" name="tabler:sun" size={18} class="hidden" />
 		<Icon data-theme-icon="moon" name="tabler:moon" size={18} />
-	</Button>
+	</GlassAction>
 </div>
