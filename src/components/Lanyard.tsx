@@ -48,6 +48,11 @@ export interface LanyardProps {
 	intro?: boolean;
 	/** Let pointer events through the canvas except over the card, so it can overlap other content */
 	passThrough?: boolean;
+	/**
+	 * Px at the bottom of the canvas left out of the framing: the card hangs as if the canvas ended
+	 * above them, but can still be pulled down into them without being cut
+	 */
+	overhang?: number;
 	/** A tap on this area of the card runs onPress instead of flipping it */
 	hotspot?: LanyardHotspot;
 	className?: string;
@@ -65,6 +70,7 @@ interface Settings {
 	size: number;
 	anchor: Anchor;
 	strapLength: number;
+	overhang: number;
 	strapImage?: string;
 	strapColor: string;
 	strapWidth: number;
@@ -911,6 +917,7 @@ const Lanyard = ({
 	interactive = true,
 	intro = true,
 	passThrough = false,
+	overhang = 0,
 	hotspot,
 	className = '',
 	style
@@ -933,6 +940,7 @@ const Lanyard = ({
 		size,
 		anchor,
 		strapLength,
+		overhang,
 		strapImage,
 		strapColor,
 		strapWidth,
@@ -1106,14 +1114,19 @@ const Lanyard = ({
 
 		const frameView = () => {
 			const s = settingsRef.current!;
-			const aspect = view.width / view.height;
+			// The framed area is the canvas minus the overhang at its bottom
+			const framed = Math.max(1, view.height - clamp(s.overhang, 0, view.height - 1));
+			const aspect = view.width / framed;
 			let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
 			const minimumWidth = layout.width / 0.72;
 			if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
 			const viewWidth = viewHeight * aspect;
-			camera.aspect = aspect;
-			camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
-			camera.lookAt(0, 0, 0);
+			// The camera sees the framed area plus the overhang below it
+			const fullHeight = (viewHeight * view.height) / framed;
+			const centreY = viewHeight / 2 - fullHeight / 2;
+			camera.aspect = view.width / view.height;
+			camera.position.set(0, centreY, fullHeight / 2 / Math.tan((FOV * Math.PI) / 360));
+			camera.lookAt(0, centreY, 0);
 			camera.updateProjectionMatrix();
 			camera.updateMatrixWorld();
 			foilUniforms.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(camera.matrixWorldInverse);
@@ -1147,7 +1160,7 @@ const Lanyard = ({
 				ring.position.set(0, layout.ringY, 0);
 				applied.framingKey = '';
 			}
-			const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${view.width}|${view.height}`;
+			const framingKey = `${layoutKey}|${s.size}|${s.anchor}|${s.strapLength}|${s.overhang}|${view.width}|${view.height}`;
 			if (framingKey !== applied.framingKey) {
 				frameView();
 				if (!placed) {

@@ -46,9 +46,10 @@ const lanyardImages = {
 	{
 		portraitStyle === 'lanyard' && (
 			// Starts at the top of the page so the strap hangs from there. On desktop it covers the whole hero
-			// so the card can swing freely; the canvas lets the pointer through except over the card
+			// so the card can swing freely; the canvas lets the pointer through except over the card. On mobile
+			// the canvas runs 360px past its slot (MOBILE_OVERHANG in HeroLanyard) so a pulled card is not cut
 			<div class="relative z-1 h-[400px] pointer-events-none md:absolute md:inset-0 md:h-auto">
-				<HeroLanyard client:idle images={lanyardImages} v1Url={v1Url} className="h-full" />
+				<HeroLanyard client:idle images={lanyardImages} v1Url={v1Url} className="max-md:h-[calc(100%+360px)]" />
 				{v1Url && (
 					// The v1 label on the card is drawn in the canvas: keyboard and screen readers get a real link
 					<a

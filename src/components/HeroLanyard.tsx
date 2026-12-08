@@ -13,6 +13,9 @@ const LOOK: Record<Theme, { cardColor: string; strapColor: string }> = {
 	dark: { cardColor: '#111214', strapColor: '#d6d9de' }
 };
 
+// Px the mobile canvas reaches below its slot (Hero.astro sizes it to match)
+const MOBILE_OVERHANG = 360;
+
 // The "v1 ↗" label printed on the top right corner of the front face (see src/assets/lanyard)
 const V1_AREA = { u: [0.78, 0.94] as [number, number], v: [0.9, 0.98] as [number, number] };
 
@@ -62,6 +65,8 @@ export const HeroLanyard = ({
 			size={0.6}
 			strapLength={0.45}
 			anchor={wide ? 'right' : 'center'}
+			// Mobile: the canvas runs on below its slot, over the name, so a pulled card is not cut off
+			overhang={wide ? 0 : MOBILE_OVERHANG}
 			passThrough
 			hotspot={hotspot}
 		/>
