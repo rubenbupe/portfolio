@@ -11,8 +11,14 @@
 		document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach(element => {
 			if (element.getAttribute('data-magnetic-bound') === 'true') return;
 
-			element.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+			// the raised buttons ease their own transform (bevel-motion in globals.css); anything else gets one here
+			const ownTransition = getComputedStyle(element).transitionProperty.split(', ');
+			if (!ownTransition.includes('transform') && !ownTransition.includes('all')) {
+				element.style.transition = 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)';
+			}
 			element.addEventListener('pointermove', event => {
+				// held down, the press spring pulls it instead (PressSquish.astro)
+				if (element.hasPointerCapture(event.pointerId)) return;
 				const rect = element.getBoundingClientRect();
 				const x = (event.clientX - (rect.left + rect.width / 2)) * 0.18;
 				const y = (event.clientY - (rect.top + rect.height / 2)) * 0.28;

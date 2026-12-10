@@ -9,6 +9,20 @@ import { mail, mailUrl } from '../constants/site';
 ---
 
 <script>
+	/** The clipboard API exists only on secure origins (https, localhost): elsewhere, the old way */
+	const copyText = async (value: string) => {
+		if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(value);
+		const field = document.createElement('textarea');
+		field.value = value;
+		field.setAttribute('readonly', '');
+		field.style.cssText = 'position:fixed;opacity:0;pointer-events:none';
+		document.body.append(field);
+		field.select();
+		const copied = document.execCommand('copy');
+		field.remove();
+		if (!copied) throw new Error('copy failed');
+	};
+
 	const setupCopyEmail = () => {
 		document.querySelectorAll<HTMLElement>('[data-copy]').forEach(button => {
 			if (button.getAttribute('data-copy-bound') === 'true') return;
@@ -16,7 +30,7 @@ import { mail, mailUrl } from '../constants/site';
 			button.addEventListener('click', async () => {
 				const value = button.dataset.copy ?? '';
 				try {
-					await navigator.clipboard.writeText(value);
+					await copyText(value);
 					button.classList.add('copied');
 					setTimeout(() => button.classList.remove('copied'), 1800);
 				} catch {
@@ -42,9 +56,8 @@ import { mail, mailUrl } from '../constants/site';
 			class="absolute inset-0 w-full h-full bg-background mask-[radial-gradient(transparent,white)] pointer-events-none"
 		>
 		</div>
-		<p class="relative font-serif italic text-2xl text-foreground/60" data-reveal>Let's build the future together</p>
 		<h2
-			class="relative mt-2 font-display text-[clamp(44px,7.6vw,108px)] whitespace-nowrap leading-[0.95] tracking-[-0.045em] text-center"
+			class="relative font-display text-[clamp(44px,7.6vw,108px)] whitespace-nowrap leading-[0.95] tracking-[-0.045em] text-center"
 			data-reveal
 			style="--reveal-delay: 1"
 		>

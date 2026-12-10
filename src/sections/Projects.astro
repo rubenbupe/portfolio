@@ -147,7 +147,7 @@ const host = (url: string) => new URL(url).host;
 							))}
 							<div class="flex gap-1.5 mt-5 flex-wrap">
 								{project.badges.map(badge => (
-									<code class="text-[11.5px] leading-none px-2 py-1.5 rounded-lg border border-foreground/12 bg-foreground/4 text-foreground/85">
+									<code class="bevel-key text-[11.5px] leading-none px-2 py-1.5 rounded-lg corner-superellipse-[1.4] text-foreground/85">
 										{badge}
 									</code>
 								))}
@@ -246,7 +246,7 @@ const host = (url: string) => new URL(url).host;
 							<h4 class="flex items-center justify-between gap-3 font-display text-2xl tracking-tight leading-tight">
 								{project.title}
 								<span
-									class="grid place-items-center size-7.5 flex-none rounded-full border text-foreground/60 transition-all duration-500 ease-(--ease-out-expo) group-hover:rotate-45 group-hover:bg-foreground group-hover:text-background group-hover:border-foreground"
+									class="bevel-key grid place-items-center size-7.5 flex-none rounded-full text-foreground/60 transition-[rotate,color,background-image,box-shadow] duration-500 ease-(--ease-out-expo) group-hover:rotate-45 group-hover:bevel-key-primary group-hover:text-primary-foreground"
 									aria-hidden="true"
 								>
 									<Icon name="tabler:arrow-up-right" size={16} />
@@ -257,7 +257,7 @@ const host = (url: string) => new URL(url).host;
 							))}
 							<div class="flex gap-1.5 mt-auto flex-wrap">
 								{project.badges.map(badge => (
-									<code class="text-[11.5px] leading-none px-2 py-1.5 rounded-lg border border-foreground/12 bg-foreground/4 text-foreground/85">
+									<code class="bevel-key text-[11.5px] leading-none px-2 py-1.5 rounded-lg corner-superellipse-[1.4] text-foreground/85">
 										{badge}
 									</code>
 								))}
@@ -277,7 +277,7 @@ const host = (url: string) => new URL(url).host;
 					<h4 class="flex items-center justify-between gap-3 font-display text-2xl tracking-tight leading-tight">
 						Other projects
 						<span
-							class="grid place-items-center size-7.5 flex-none rounded-full border text-foreground/60 transition-all duration-500 ease-(--ease-out-expo) group-hover:rotate-45 group-hover:bg-foreground group-hover:text-background group-hover:border-foreground"
+							class="bevel-key grid place-items-center size-7.5 flex-none rounded-full text-foreground/60 transition-[rotate,color,background-image,box-shadow] duration-500 ease-(--ease-out-expo) group-hover:rotate-45 group-hover:bevel-key-primary group-hover:text-primary-foreground"
 							aria-hidden="true"
 						>
 							<Icon name="tabler:arrow-up-right" size={16} />
@@ -291,7 +291,7 @@ const host = (url: string) => new URL(url).host;
 					<div class="flex gap-1.5 mt-auto flex-wrap">
 						{
 							['TypeScript', 'React Native', 'Python', 'Bash', 'AI', 'ML'].map(badge => (
-								<code class="text-[11.5px] leading-none px-2 py-1.5 rounded-lg border border-foreground/12 bg-foreground/4 text-foreground/85">
+								<code class="bevel-key text-[11.5px] leading-none px-2 py-1.5 rounded-lg corner-superellipse-[1.4] text-foreground/85">
 									{badge}
 								</code>
 							))

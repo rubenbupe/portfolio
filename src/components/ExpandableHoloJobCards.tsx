@@ -101,15 +101,15 @@ export function ExpandableHoloJobCards({
 										<span className="font-display text-2xl md:text-3xl tracking-tight leading-tight">{job.title}</span>
 										<span className="text-sm md:text-base text-foreground/60">{job.role}</span>
 									</span>
-									<code className="text-xs text-foreground/60 px-2.5 py-1.5 rounded-full border whitespace-nowrap max-md:hidden">
+									<code className="bevel-key text-xs text-foreground/60 px-2.5 py-1.5 rounded-full whitespace-nowrap max-md:hidden">
 										{job.timePeriod}
 									</code>
 									<span
 										className={cn(
-											'relative size-7 rounded-full border transition-all duration-500 max-md:hidden',
-											"before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:w-2.5 before:h-px before:bg-foreground before:-translate-x-1/2 before:-translate-y-1/2",
-											"after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:w-2.5 after:h-px after:bg-foreground after:-translate-x-1/2 after:-translate-y-1/2 after:rotate-90 after:transition-transform after:duration-500",
-											isOpen && 'rotate-180 bg-foreground/10 after:rotate-0'
+											'bevel-key relative size-7 rounded-full transition-[rotate,color,background-image,box-shadow] duration-500 group-hover:bevel-key-primary group-hover:text-primary-foreground max-md:hidden',
+											"before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:w-2.5 before:h-px before:bg-current before:-translate-x-1/2 before:-translate-y-1/2",
+											"after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:w-2.5 after:h-px after:bg-current after:-translate-x-1/2 after:-translate-y-1/2 after:rotate-90 after:transition-transform after:duration-500",
+											isOpen && 'rotate-180 bevel-key-primary text-primary-foreground after:rotate-0'
 										)}
 										aria-hidden="true"
 									/>
@@ -175,7 +175,7 @@ const JobDetails = ({ job, bullet }: { job: Job; bullet?: React.ReactNode }) => 
 					{job.badges.map(badge => (
 						<code
 							key={badge}
-							className="text-[11.5px] leading-none px-2 py-1.5 rounded-lg border border-foreground/12 bg-foreground/4 text-foreground/85"
+							className="bevel-key text-[11.5px] leading-none px-2 py-1.5 rounded-lg corner-superellipse-[1.4] text-foreground/85"
 						>
 							{badge}
 						</code>

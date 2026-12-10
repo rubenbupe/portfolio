@@ -1,0 +1,121 @@
+---
+// The raised buttons (bevel-primary, bevel-outline) are soft, like the liquid glass:
+// pressed, they squash towards the point that was pressed; dragged, they stretch after
+// the pointer, held back more the further it goes; let go, they spring back and wobble.
+---
+
+<script>
+	import { stepSpring, type Spring } from './liquid-glass/engine';
+
+	/** The press: quick, one small overshoot (the glass's press spring). */
+	const PRESS = { omega: 16, zeta: 0.6 };
+	/** The stretch after a drag: looser, so the key wobbles as it settles. */
+	const DRAG = { omega: 14, zeta: 0.35 };
+	/** How much a press squashes it: wider and lower. */
+	const SQUASH = { x: 0.04, y: 0.08 };
+	/** How far a drag can pull it (px): the pull follows the pointer, ever more held back. */
+	const REACH = { x: 18, y: 10 };
+
+	/** d, held back: ~d at first, never past reach */
+	const resist = (d: number, reach: number) => Math.sign(d) * reach * (1 - Math.exp(-Math.abs(d) / reach));
+
+	const setup = (element: HTMLElement) => {
+		if (element.dataset.squishBound === 'true') return;
+		element.dataset.squishBound = 'true';
+		// a link would start a native drag instead
+		element.draggable = false;
+
+		const press: Spring = { x: 0, v: 0 };
+		const pullX: Spring = { x: 0, v: 0 };
+		const pullY: Spring = { x: 0, v: 0 };
+		let pointer: number | null = null;
+		let start = { x: 0, y: 0 };
+		let goal = { x: 0, y: 0 };
+		let frame = 0;
+		let last = 0;
+		/** let go away from the key: the click it would still get (pointer capture) is dropped */
+		let dropClick = false;
+
+		const render = () => {
+			const { offsetWidth: width, offsetHeight: height } = element;
+			const p = Math.max(press.x, -0.6);
+			const stretchX = Math.abs(pullX.x) / width;
+			const stretchY = Math.abs(pullY.x) / height;
+			// the pull stretches it along the drag and thins it across, keeping its volume
+			const scaleX = (1 + SQUASH.x * p) * (1 + stretchX) * (1 - stretchY * 0.5);
+			const scaleY = (1 - SQUASH.y * p) * (1 + stretchY) * (1 - stretchX * 0.5);
+			element.style.scale = `${scaleX} ${scaleY}`;
+			element.style.translate = `${pullX.x * 0.4}px ${pullY.x * 0.4 + p}px`;
+		};
+
+		const tick = (now: number) => {
+			const dt = Math.min((now - last) / 1000, 1 / 30);
+			last = now;
+			const held = pointer !== null;
+			const a = stepSpring(press, held ? 1 : 0, PRESS, dt);
+			const b = stepSpring(pullX, held ? goal.x : 0, DRAG, dt);
+			const c = stepSpring(pullY, held ? goal.y : 0, DRAG, dt);
+			render();
+			if (a || b || c || held) {
+				frame = requestAnimationFrame(tick);
+			} else {
+				frame = 0;
+				element.style.scale = element.style.translate = element.style.transformOrigin = '';
+			}
+		};
+		const run = () => {
+			if (frame) return;
+			last = performance.now();
+			frame = requestAnimationFrame(tick);
+		};
+
+		element.addEventListener('pointerdown', event => {
+			if (event.button !== 0 || pointer !== null) return;
+			pointer = event.pointerId;
+			start = { x: event.clientX, y: event.clientY };
+			goal = { x: 0, y: 0 };
+			dropClick = false;
+			// it squashes about the point pressed
+			const rect = element.getBoundingClientRect();
+			element.style.transformOrigin = `${event.clientX - rect.left}px ${event.clientY - rect.top}px`;
+			element.setPointerCapture(event.pointerId);
+			run();
+		});
+		element.addEventListener('pointermove', event => {
+			if (event.pointerId !== pointer) return;
+			goal = { x: resist(event.clientX - start.x, REACH.x), y: resist(event.clientY - start.y, REACH.y) };
+		});
+		const release = (event: PointerEvent) => {
+			if (event.pointerId !== pointer) return;
+			pointer = null;
+			const rect = element.getBoundingClientRect();
+			const inside =
+				event.clientX >= rect.left &&
+				event.clientX <= rect.right &&
+				event.clientY >= rect.top &&
+				event.clientY <= rect.bottom;
+			dropClick = event.type === 'pointerup' && !inside;
+		};
+		element.addEventListener('pointerup', release);
+		element.addEventListener('pointercancel', release);
+		element.addEventListener('lostpointercapture', release);
+		element.addEventListener(
+			'click',
+			event => {
+				if (!dropClick) return;
+				dropClick = false;
+				event.preventDefault();
+				event.stopImmediatePropagation();
+			},
+			true
+		);
+	};
+
+	const setupAll = () => {
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		document.querySelectorAll<HTMLElement>('.bevel-primary, .bevel-outline').forEach(setup);
+	};
+
+	setupAll();
+	document.addEventListener('astro:page-load', setupAll);
+</script>
