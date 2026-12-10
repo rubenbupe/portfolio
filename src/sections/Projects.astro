@@ -11,6 +11,8 @@ import projectBuildingRoofDetection from '../assets/project-building-roof-detect
 import projectGabinsoftLanding from '../assets/project-gabinsoft-landing.webp';
 import projectFacialExpressionRecognition from '../assets/project-facial-expression-recognition.webp';
 import projectFerropanel from '../assets/project-ferropanel.webp';
+import projectMeAsesoranLanding from '../assets/project-measesoran-landing.webp';
+import projectPanko from '../assets/project-panko.webp';
 import projectRecipeAIVideoParser from '../assets/project-recipe-ai-video-parser.webp';
 import { Image } from 'astro:assets';
 import { githubUrl } from '../constants/site';
@@ -50,23 +52,17 @@ const projects = [
 		feature: true
 	},
 	{
-		title: 'Senior Android Launcher',
+		title: 'Panko',
 		paragraphs: [
-			"Senior Launcher is an Android launcher app designed for older users, with a simplified interface, visual accessibility, and optional remote control through a backend. Inspired by the iPhone Guided Access mode, I developed it for my grandmother and some of my friends' grandmothers, who use it daily."
+			'A recipe app I am building, native on iOS and Android and on the web, kept in sync through its own server. It saves recipes from social media posts, plans the week, sorts the shopping list by aisle and cooks step by step with built-in timers. It also exposes an MCP server, so AI agents can read and manage your recipes, plans and lists. Open source.'
 		],
-		badges: ['Kotlin', 'Android', 'Jetpack Compose', 'AI Assisted'],
-		url: 'https://github.com/rubenbupe/senior-launcher',
-		image: projectSeniorLauncher,
-		feature: false
-	},
-	{
-		title: 'Gabinsoft landing & website',
-		paragraphs: [
-			"A marketing site with a hero inspired by Linear's, built with Astro, TailwindCSS and TypeScript focusing on performance, SEO and accessibility. Later wired to a headless CMS with a custom caching layer so the marketing team ships without developer intervention."
-		],
-		badges: ['TypeScript', 'Astro', 'TailwindCSS', 'Strapi'],
-		url: 'https://gabinsoft.com',
-		image: projectGabinsoftLanding,
+		badges: ['TypeScript', 'iOS', 'Android', 'Web', 'MCP'],
+		url: 'https://github.com/rubenbupe/panko',
+		image: projectPanko,
+		// a wide card (two thirds of the row on large screens)
+		wide: true,
+		// its shot keeps its own 16:9 there, not the wide cards' 21:9 (the devices would be cut)
+		imageAspect: 'video',
 		feature: false
 	},
 	{
@@ -77,6 +73,38 @@ const projects = [
 		badges: ['Golang', 'Typescript', 'AI', 'Gemini'],
 		url: 'https://github.com/rubenbupe/recipe-video-parser',
 		image: projectRecipeAIVideoParser,
+		feature: false
+	},
+	{
+		title: 'Gabinsoft website',
+		paragraphs: [
+			"A marketing site with a hero inspired by Linear's, built with Astro, TailwindCSS and TypeScript focusing on performance, SEO and accessibility. Later wired to a headless CMS with a custom caching layer so the marketing team ships without developer intervention."
+		],
+		badges: ['TypeScript', 'Astro', 'TailwindCSS', 'Strapi'],
+		url: 'https://gabinsoft.com',
+		image: projectGabinsoftLanding,
+		feature: false
+	},
+	{
+		title: 'Me Asesoran website',
+		paragraphs: [
+			"The marketing site of a Spanish online tax advisory, built with Astro, TailwindCSS and TypeScript on Me Asesoran's design system, which I designed and built: raised, physical controls and themeable tokens, shared with the company's apps so the site and the product look and feel the same."
+		],
+		badges: ['TypeScript', 'Astro', 'TailwindCSS', 'Design system'],
+		url: 'https://measesoran.com',
+		image: projectMeAsesoranLanding,
+		// a wide card (two thirds of the row on large screens)
+		wide: true,
+		feature: false
+	},
+	{
+		title: 'Senior Android Launcher',
+		paragraphs: [
+			"Senior Launcher is an Android launcher app designed for older users, with a simplified interface, visual accessibility, and optional remote control through a backend. Inspired by the iPhone Guided Access mode, I developed it for my grandmother and some of my friends' grandmothers, who use it daily."
+		],
+		badges: ['Kotlin', 'Android', 'Jetpack Compose', 'AI Assisted'],
+		url: 'https://github.com/rubenbupe/senior-launcher',
+		image: projectSeniorLauncher,
 		feature: false
 	},
 	{
@@ -221,7 +249,7 @@ const host = (url: string) => new URL(url).host;
 						target="_blank"
 						class={cn(
 							'card-surface card-spotlight group flex flex-col rounded-3xl corner-superellipse-[1.4] border transition-transform duration-500 ease-(--ease-out-expo) hover:-translate-y-1',
-							index === 0 ? 'lg:col-span-4' : 'lg:col-span-2'
+							project.wide ? 'lg:col-span-4' : 'lg:col-span-2'
 						)}
 						data-reveal
 						style={`--reveal-delay: ${index % 3}`}
@@ -229,7 +257,7 @@ const host = (url: string) => new URL(url).host;
 						<div
 							class={cn(
 								'relative aspect-video overflow-hidden rounded-t-[calc(var(--radius-3xl)-1px)] corner-superellipse-[1.4] border-b bg-background after:content-[""] after:absolute after:inset-0 after:opacity-75 after:bg-linear-to-t after:from-card after:to-transparent after:to-45%',
-								index === 0 && 'md:aspect-21/9',
+								project.wide && project.imageAspect !== 'video' && 'lg:aspect-21/9',
 								project.imageFit === 'contain' && 'bg-white'
 							)}
 						>
