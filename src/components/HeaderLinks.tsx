@@ -92,7 +92,7 @@ export default function HeaderLinks({ links }: Props) {
 					<a
 						key={link.href}
 						className={
-							'relative inline-flex items-center gap-0.5 px-3 h-10 rounded-[12px] text-sm whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring ' +
+							'relative inline-flex items-center gap-0.5 px-3.5 h-9 rounded-full text-sm whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-ring ' +
 							(selected
 								? 'text-foreground [[data-glass-traveling]_&]:text-foreground/60'
 								: 'text-foreground/60 hover:text-foreground')
@@ -112,7 +112,7 @@ export default function HeaderLinks({ links }: Props) {
 								data-glass-highlight=""
 								// Opaque: the lens takes this colour as it is and drops its alpha, so a translucent
 								// fill would show it near black while it lifts
-								className="absolute inset-0 rounded-[12px] bg-[color-mix(in_srgb,hsl(var(--foreground))_8%,hsl(var(--background)))] dark:bg-[color-mix(in_srgb,hsl(var(--foreground))_15%,hsl(var(--background)))] [[data-glass-moving]_&]:opacity-0"
+								className="absolute inset-0 rounded-full bg-[color-mix(in_srgb,hsl(var(--foreground))_8%,hsl(var(--background)))] dark:bg-[color-mix(in_srgb,hsl(var(--foreground))_15%,hsl(var(--background)))] [[data-glass-moving]_&]:opacity-0"
 							/>
 						)}
 						<span className="relative z-20">{link.text}</span>
