@@ -364,13 +364,14 @@
 	}
 }
 
-/* How the raised buttons move: their face and shadow ease, and transform is the
-   magnetic follow (MagneticButtons.astro). The press itself (scale, translate) is
-   a spring driven by PressSquish.astro. */
+/* How the raised buttons move. Face and shadow change together, at once: a gradient
+   can't be eased, and an eased shadow would trail behind it. The hover's brightness
+   eases, transform is the magnetic follow (MagneticButtons.astro), and the press
+   itself (scale, translate) is a spring driven by PressSquish.astro. */
 @utility bevel-motion {
-	transition-property: background-image, box-shadow, filter, transform;
-	transition-duration: 0.3s, 0.3s, 0.3s, 0.25s;
-	transition-timing-function: ease-out, ease-out, ease-out, var(--ease-out-expo);
+	transition-property: filter, transform;
+	transition-duration: 0.3s, 0.25s;
+	transition-timing-function: ease-out, var(--ease-out-expo);
 }
 
 /* The raised key on its own, no states: chips, round icon keys */

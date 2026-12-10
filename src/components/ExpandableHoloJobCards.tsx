@@ -106,7 +106,7 @@ export function ExpandableHoloJobCards({
 									</code>
 									<span
 										className={cn(
-											'bevel-key relative size-7 rounded-full transition-[rotate,color,background-image,box-shadow] duration-500 group-hover:bevel-key-primary group-hover:text-primary-foreground max-md:hidden',
+											'bevel-key relative size-7 rounded-full transition-[rotate] duration-500 group-hover:bevel-key-primary group-hover:text-primary-foreground max-md:hidden',
 											"before:content-[''] before:absolute before:top-1/2 before:left-1/2 before:w-2.5 before:h-px before:bg-current before:-translate-x-1/2 before:-translate-y-1/2",
 											"after:content-[''] after:absolute after:top-1/2 after:left-1/2 after:w-2.5 after:h-px after:bg-current after:-translate-x-1/2 after:-translate-y-1/2 after:rotate-90 after:transition-transform after:duration-500",
 											isOpen && 'rotate-180 bevel-key-primary text-primary-foreground after:rotate-0'
